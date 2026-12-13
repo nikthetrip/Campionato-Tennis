@@ -132,9 +132,20 @@
       "phase": "Andata",
       "p1": 3,
       "p2": 1,
-      "score1": null,
-      "score2": null,
-      "played": false
+      "score1": 2,
+      "score2": 8,
+      "played": true,
+      "sets": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "tiebreak": null
     },
     {
       "id": 9,
