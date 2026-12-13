@@ -121,7 +121,7 @@
                             <h2 class="text-lg font-bold text-white flex items-center gap-2">
                                 <i class="fa-solid fa-list-ol text-tennis-green"></i> Classifica Campionato (Andata/Ritorno)
                             </h2>
-                            <p class="text-xs text-slate-400">10 Giornate • 30 Partite Totali • 3 pt Vittoria Netta, 2 pt Tie-Break, 1 pt Sconfitta TB</p>
+                            <p class="text-xs text-slate-400">10 Giornate • 30 Partite Totali • 3 pt Vittoria, 0 pt Sconfitta</p>
                         </div>
                         <span id="leagueProgressBadge" class="self-start sm:self-auto text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
                             0/30 Giocate
@@ -137,8 +137,6 @@
                                     <th class="p-3 text-center">PT</th>
                                     <th class="p-3 text-center">G</th>
                                     <th class="p-3 text-center">V</th>
-                                    <th class="p-3 text-center">V-TB</th>
-                                    <th class="p-3 text-center">P-TB</th>
                                     <th class="p-3 text-center">P</th>
                                     <th class="p-3 text-center">Diff. Game</th>
                                 </tr>
@@ -189,10 +187,12 @@
                             <i class="fa-solid fa-circle-info text-tennis-green"></i> Regolamento Punteggio
                         </div>
                         <ul class="space-y-1 list-disc list-inside">
-                            <li><strong class="text-emerald-400">3 Punti:</strong> Vittoria con margine standard (es. 6-1, 6-2, 6-3, 6-4).</li>
-                            <li><strong class="text-lime-400">2 Punti:</strong> Vittoria risicata o al Tie-break (es. 7-5, 7-6, 6-5).</li>
-                            <li><strong class="text-amber-400">1 Punto:</strong> Sconfitta al Tie-break o di misura (7-5, 7-6, 6-5).</li>
-                            <li><strong class="text-rose-400">0 Punti:</strong> Sconfitta standard.</li>
+                            <li><strong class="text-slate-200">Formula Rodeo:</strong> 2 set su 3, set ai 4 game.</li>
+                            <li><strong class="text-slate-200">Sui vantaggi:</strong> killer point.</li>
+                            <li><strong class="text-slate-200">Sul 3-3:</strong> tie-break a 7 (il set finisce 4-3).</li>
+                            <li><strong class="text-slate-200">Un set pari:</strong> tie-break a 10, vale 1 game nella differenza game.</li>
+                            <li><strong class="text-emerald-400">3 Punti</strong> a chi vince, <strong class="text-rose-400">0</strong> a chi perde.</li>
+                            <li><strong class="text-slate-200">A pari punti:</strong> differenza game, poi game vinti.</li>
                             <li><strong class="text-tennis-yellow">+10 Punti:</strong> Bonus per la vittoria di un Torneo Speciale.</li>
                         </ul>
                     </div>
@@ -276,32 +276,14 @@
                         <!-- Q1 Card -->
                         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
                             <div class="text-[10px] text-slate-500 font-bold uppercase">Quarto 1 (3° vs 6°)</div>
-                            <div id="q1-p1" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>-</span>
-                            </div>
-                            <div id="q1-p2" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>-</span>
-                            </div>
-                            <div class="flex items-center gap-2 pt-1">
-                                <input type="number" id="q1-score1" placeholder="G1" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                                <input type="number" id="q1-score2" placeholder="G2" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                            </div>
+                            <div id="q1-body"></div>
                             <button onclick="saveBracketMatch('q1')" class="w-full py-1 text-[11px] font-bold bg-tennis-darkgreen text-tennis-yellow rounded hover:bg-tennis-green hover:text-slate-950 transition">Salva Q1</button>
                         </div>
 
                         <!-- Q2 Card -->
                         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
                             <div class="text-[10px] text-slate-500 font-bold uppercase">Quarto 2 (4° vs 5°)</div>
-                            <div id="q2-p1" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>-</span>
-                            </div>
-                            <div id="q2-p2" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>-</span>
-                            </div>
-                            <div class="flex items-center gap-2 pt-1">
-                                <input type="number" id="q2-score1" placeholder="G1" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                                <input type="number" id="q2-score2" placeholder="G2" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                            </div>
+                            <div id="q2-body"></div>
                             <button onclick="saveBracketMatch('q2')" class="w-full py-1 text-[11px] font-bold bg-tennis-darkgreen text-tennis-yellow rounded hover:bg-tennis-green hover:text-slate-950 transition">Salva Q2</button>
                         </div>
                     </div>
@@ -315,32 +297,14 @@
                         <!-- SF1 Card -->
                         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
                             <div class="text-[10px] text-slate-500 font-bold uppercase">Semifinale 1 (1° Seed vs Vinc. Q1)</div>
-                            <div id="sf1-p1" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>1° Seed</span>
-                            </div>
-                            <div id="sf1-p2" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>Vincitore Q1</span>
-                            </div>
-                            <div class="flex items-center gap-2 pt-1">
-                                <input type="number" id="sf1-score1" placeholder="G1" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                                <input type="number" id="sf1-score2" placeholder="G2" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                            </div>
+                            <div id="sf1-body"></div>
                             <button onclick="saveBracketMatch('sf1')" class="w-full py-1 text-[11px] font-bold bg-tennis-darkgreen text-tennis-yellow rounded hover:bg-tennis-green hover:text-slate-950 transition">Salva SF1</button>
                         </div>
 
                         <!-- SF2 Card -->
                         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
                             <div class="text-[10px] text-slate-500 font-bold uppercase">Semifinale 2 (2° Seed vs Vinc. Q2)</div>
-                            <div id="sf2-p1" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>2° Seed</span>
-                            </div>
-                            <div id="sf2-p2" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800/50">
-                                <span>Vincitore Q2</span>
-                            </div>
-                            <div class="flex items-center gap-2 pt-1">
-                                <input type="number" id="sf2-score1" placeholder="G1" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                                <input type="number" id="sf2-score2" placeholder="G2" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                            </div>
+                            <div id="sf2-body"></div>
                             <button onclick="saveBracketMatch('sf2')" class="w-full py-1 text-[11px] font-bold bg-tennis-darkgreen text-tennis-yellow rounded hover:bg-tennis-green hover:text-slate-950 transition">Salva SF2</button>
                         </div>
                     </div>
@@ -357,16 +321,7 @@
                                 <span>Finale Torneo</span>
                                 <i class="fa-solid fa-trophy"></i>
                             </div>
-                            <div id="f-p1" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800">
-                                <span>Vincitore SF1</span>
-                            </div>
-                            <div id="f-p2" class="flex justify-between items-center text-xs p-1.5 rounded bg-slate-900 border border-slate-800">
-                                <span>Vincitore SF2</span>
-                            </div>
-                            <div class="flex items-center gap-2 pt-1">
-                                <input type="number" id="f-score1" placeholder="G1" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                                <input type="number" id="f-score2" placeholder="G2" class="w-1/2 bg-slate-900 border border-slate-700 text-center text-xs py-1 rounded">
-                            </div>
+                            <div id="f-body"></div>
                             <button onclick="saveBracketMatch('f')" class="w-full py-1.5 text-xs font-bold bg-amber-500 text-slate-950 rounded hover:bg-amber-400 transition">Salva Finale & Incorona Campione</button>
                         </div>
 
@@ -547,37 +502,74 @@
             localStorage.setItem('tennis_league_6_data', JSON.stringify(appData));
         }
 
-        async function saveToGitHub(newState) {
-            if (!window.githubConfig || !window.githubConfig.token) return;
+        // Salvataggio condiviso: rilegge sempre l'ultima versione da GitHub, applica SOLO
+        // la modifica richiesta e riscrive. Così non si cancellano i risultati inseriti da altri.
+        let saveQueue = Promise.resolve();
+
+        function commitChange(mutate) {
+            const run = saveQueue.then(() => doCommit(mutate));
+            saveQueue = run.catch(() => {});
+            return run;
+        }
+
+        async function doCommit(mutate) {
+            if (!window.githubConfig || !window.githubConfig.token) {
+                appData = mutate(appData) || appData;
+                saveToLocalStorage();
+                return 'local';
+            }
             const { token, repo, path } = window.githubConfig;
             const url = `https://api.github.com/repos/${repo}/contents/${path}`;
-            
+            const headers = { 'Authorization': `Bearer ${token}` };
+
+            const before = appData; // alcune modifiche riassegnano appData prima del salvataggio
             try {
-                const getRes = await fetch(url, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const fileData = await getRes.json();
-                const sha = fileData.sha;
+                for (let attempt = 0; attempt < 4; attempt++) {
+                    const getRes = await fetch(url, { headers, cache: 'no-store' });
+                    if (!getRes.ok) throw new Error(`lettura ${getRes.status}`);
+                    const { sha } = await getRes.json();
 
-                const contentStr = JSON.stringify(newState, null, 2);
-                const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
+                    // l'API blobs funziona anche quando il file supera 1 MB (foto)
+                    const blobRes = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${sha}`, { headers });
+                    if (!blobRes.ok) throw new Error(`lettura ${blobRes.status}`);
+                    const blob = await blobRes.json();
+                    const bytes = Uint8Array.from(atob(blob.content.replace(/\s/g, '')), c => c.charCodeAt(0));
+                    const remote = JSON.parse(new TextDecoder().decode(bytes));
 
-                await fetch(url, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: "Aggiornamento dati",
-                        content: base64Content,
-                        sha: sha
-                    })
-                });
-                console.log("Sincronizzato con GitHub!");
+                    const next = mutate(remote) || remote;
+                    const content = btoa(unescape(encodeURIComponent(JSON.stringify(next, null, 2))));
+                    const putRes = await fetch(url, {
+                        method: 'PUT',
+                        headers: { ...headers, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: "Aggiornamento dati", content, sha })
+                    });
+                    if (putRes.ok) {
+                        appData = next;
+                        saveToLocalStorage();
+                        return 'ok';
+                    }
+                    // 409/422: qualcun altro ha salvato nel frattempo, si riprova
+                    if (putRes.status !== 409 && putRes.status !== 422) throw new Error(`scrittura ${putRes.status}`);
+                }
+                throw new Error('troppi salvataggi contemporanei');
             } catch (err) {
                 console.error("Errore sync GitHub:", err);
+                appData = before;
+                return 'error';
             }
+        }
+
+        // Salva, ridisegna e dice com'è andata davvero
+        async function saveAndRender(mutate, message) {
+            const result = await commitChange(mutate);
+            if (result === 'error') {
+                showToast("NON salvato: errore di sincronizzazione. Ricarica la pagina e riprova.", 'warning');
+                return false;
+            }
+            renderAll();
+            if (result === 'local') showToast("Salvato solo su questo dispositivo (GitHub non configurato).", 'warning');
+            else showToast(message);
+            return true;
         }
 
         function showToast(message, type = 'success') {
@@ -647,45 +639,105 @@
             saveToLocalStorage();
         }
 
-        function calculatePoints(s1, s2) {
-            if (s1 === null || s2 === null || isNaN(s1) || isNaN(s2)) return { p1Pts: 0, p2Pts: 0 };
-            if (s1 === s2) return { p1Pts: 0, p2Pts: 0 };
-            const win = s1 > s2;
-            const diff = Math.abs(s1 - s2);
-            const isClose = diff === 1 || (Math.max(s1, s2) >= 7) || (s1 === 6 && s2 === 5) || (s1 === 5 && s2 === 6);
-            if (win) {
-                return isClose ? { p1Pts: 2, p2Pts: 1 } : { p1Pts: 3, p2Pts: 0 };
-            } else {
-                return isClose ? { p1Pts: 1, p2Pts: 2 } : { p1Pts: 0, p2Pts: 3 };
+        // ---- Formula Rodeo ----
+        const SCORE_FIELDS = ['a1', 'b1', 'a2', 'b2', 'ta', 'tb'];
+
+        function hasResult(m) {
+            return !!m && m.score1 !== null && m.score1 !== undefined && m.score2 !== null && m.score2 !== undefined;
+        }
+
+        // 1 = vince p1, 2 = vince p2. Le partite a set unico non hanno "sets": contano i game.
+        function matchWinner(m) {
+            if (m.sets) {
+                const won1 = m.sets.filter(x => x[0] > x[1]).length;
+                if (won1 === 2) return 1;
+                if (won1 === 0) return 2;
+                return m.tiebreak[0] > m.tiebreak[1] ? 1 : 2;
             }
+            return m.score1 > m.score2 ? 1 : 2;
+        }
+
+        function formatResult(m) {
+            if (!m.sets) return `${m.score1}-${m.score2} (set unico)`;
+            const sets = m.sets.map(x => `${x[0]}-${x[1]}`).join('  ');
+            return m.tiebreak ? `${sets}  [${m.tiebreak[0]}-${m.tiebreak[1]}]` : sets;
+        }
+
+        // Campi vuoti -> {empty}; punteggio errato -> {error}; altrimenti il risultato
+        function parseRodeo(v) {
+            if (SCORE_FIELDS.every(k => v[k] === '')) return { empty: true };
+            if ([v.a1, v.b1, v.a2, v.b2].some(x => x === '')) return { error: "Inserisci i game di entrambi i set." };
+
+            const sets = [[Number(v.a1), Number(v.b1)], [Number(v.a2), Number(v.b2)]];
+            const validSet = ([a, b]) => Number.isInteger(a) && Number.isInteger(b) && Math.min(a, b) >= 0 && Math.max(a, b) === 4 && a !== b;
+            if (!sets.every(validSet)) return { error: "Set non valido: si chiude 4-0, 4-1, 4-2 o 4-3." };
+
+            const won1 = sets.filter(x => x[0] > x[1]).length;
+            let tiebreak = null;
+            if (won1 === 1) {
+                if (v.ta === '' || v.tb === '') return { error: "Un set pari: inserisci il tie-break a 10." };
+                const a = Number(v.ta), b = Number(v.tb);
+                const hi = Math.max(a, b), lo = Math.min(a, b);
+                const ok = Number.isInteger(a) && Number.isInteger(b) && lo >= 0 && (hi === 10 ? lo <= 8 : hi > 10 && hi - lo === 2);
+                if (!ok) return { error: "Tie-break non valido: si arriva a 10 con 2 punti di scarto (es. 10-7, 12-10)." };
+                tiebreak = [a, b];
+            } else if (v.ta !== '' || v.tb !== '') {
+                return { error: "Partita chiusa 2 set a 0: lascia vuoto il tie-break." };
+            }
+
+            let score1 = sets[0][0] + sets[1][0];
+            let score2 = sets[0][1] + sets[1][1];
+            if (tiebreak) { if (tiebreak[0] > tiebreak[1]) score1++; else score2++; }
+            return { sets, tiebreak, score1, score2 };
+        }
+
+        function scoreGridHTML(prefix, data, name1, name2) {
+            const winner = hasResult(data) ? matchWinner(data) : 0;
+            const val = (x) => (x === undefined || x === null) ? '' : x;
+            const input = (field, value, label) => `<input type="number" inputmode="numeric" min="0" id="${prefix}-${field}" value="${val(value)}" aria-label="${label}" class="w-full bg-slate-900 border border-slate-700 text-center text-xs py-1.5 rounded-lg text-white font-bold">`;
+            const row = (side, name) => `
+                <span class="truncate text-xs sm:text-sm font-semibold ${winner === side + 1 ? 'text-tennis-yellow font-bold' : 'text-slate-300'}">${name}</span>
+                ${input(side ? 'b1' : 'a1', data.sets?.[0][side], `${name}, game 1° set`)}
+                ${input(side ? 'b2' : 'a2', data.sets?.[1][side], `${name}, game 2° set`)}
+                ${input(side ? 'tb' : 'ta', data.tiebreak?.[side], `${name}, tie-break a 10`)}`;
+            const legacy = hasResult(data) && !data.sets
+                ? `<div class="text-[10px] text-slate-500">Risultato a set unico: <strong class="text-slate-300">${data.score1}-${data.score2}</strong></div>` : '';
+            return `
+                <div class="grid gap-1.5 items-center" style="grid-template-columns: minmax(0,1fr) 2.75rem 2.75rem 2.75rem">
+                    <span></span>
+                    <span class="text-[10px] text-slate-500 text-center font-bold">1° SET</span>
+                    <span class="text-[10px] text-slate-500 text-center font-bold">2° SET</span>
+                    <span class="text-[10px] text-slate-500 text-center font-bold">TB 10</span>
+                    ${row(0, name1)}
+                    ${row(1, name2)}
+                </div>
+                ${legacy}`;
+        }
+
+        function readScore(prefix) {
+            const v = {};
+            SCORE_FIELDS.forEach(k => v[k] = document.getElementById(`${prefix}-${k}`).value.trim());
+            return parseRodeo(v);
         }
 
         function getStandings() {
             const standings = appData.players.map(p => ({
-                id: p.id, name: p.name, points: 0, played: 0, wins: 0, winsTB: 0, lossesTB: 0, losses: 0, gamesWon: 0, gamesLost: 0, gameDiff: 0
+                id: p.id, name: p.name, points: 0, played: 0, wins: 0, losses: 0, gamesWon: 0, gamesLost: 0, gameDiff: 0
             }));
 
             const statsMap = {};
             standings.forEach(s => statsMap[s.id] = s);
 
             appData.matches.forEach(m => {
-                if (m.played && m.score1 !== null && m.score2 !== null) {
-                    const p1 = statsMap[m.p1];
-                    const p2 = statsMap[m.p2];
-                    if (p1 && p2) {
-                        const s1 = parseInt(m.score1);
-                        const s2 = parseInt(m.score2);
-                        const pts = calculatePoints(s1, s2);
-                        p1.played++; p2.played++;
-                        p1.points += pts.p1Pts; p2.points += pts.p2Pts;
-                        p1.gamesWon += s1; p1.gamesLost += s2;
-                        p2.gamesWon += s2; p2.gamesLost += s1;
-                        if (pts.p1Pts === 3) { p1.wins++; p2.losses++; }
-                        else if (pts.p1Pts === 2) { p1.winsTB++; p2.lossesTB++; }
-                        else if (pts.p1Pts === 1) { p1.lossesTB++; p2.winsTB++; }
-                        else if (pts.p1Pts === 0) { p1.losses++; p2.wins++; }
-                    }
-                }
+                if (!m.played || !hasResult(m)) return;
+                const p1 = statsMap[m.p1];
+                const p2 = statsMap[m.p2];
+                if (!p1 || !p2) return;
+                p1.played++; p2.played++;
+                p1.gamesWon += m.score1; p1.gamesLost += m.score2;
+                p2.gamesWon += m.score2; p2.gamesLost += m.score1;
+                const [win, lose] = matchWinner(m) === 1 ? [p1, p2] : [p2, p1];
+                win.points += 3; win.wins++; lose.losses++;
             });
 
             appData.alboDoro.forEach(rec => {
@@ -730,8 +782,6 @@
                     <td class="p-3 text-center font-black text-tennis-yellow bg-slate-950/30">${s.points}</td>
                     <td class="p-3 text-center text-slate-300">${s.played}</td>
                     <td class="p-3 text-center text-emerald-400">${s.wins}</td>
-                    <td class="p-3 text-center text-lime-400">${s.winsTB}</td>
-                    <td class="p-3 text-center text-amber-400">${s.lossesTB}</td>
                     <td class="p-3 text-center text-rose-400">${s.losses}</td>
                     <td class="p-3 text-center font-semibold ${s.gameDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
                         ${s.gameDiff > 0 ? '+' + s.gameDiff : s.gameDiff}
@@ -793,20 +843,11 @@
                     const p1Name = playersMap[m.p1] || `P${m.p1}`;
                     const p2Name = playersMap[m.p2] || `P${m.p2}`;
                     matchesHTML += `
-                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-                            <div class="flex items-center justify-between w-full sm:w-2/3 text-xs sm:text-sm font-semibold">
-                                <span class="text-slate-200 truncate ${m.played && m.score1 > m.score2 ? 'text-tennis-yellow font-bold' : ''}">${p1Name}</span>
-                                <span class="text-slate-600 text-xs px-2">VS</span>
-                                <span class="text-slate-200 truncate text-right ${m.played && m.score2 > m.score1 ? 'text-tennis-yellow font-bold' : ''}">${p2Name}</span>
-                            </div>
-                            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                                <input type="number" min="0" max="20" id="m-${m.id}-s1" value="${m.score1 !== null ? m.score1 : ''}" placeholder="G1" class="w-12 bg-slate-900 border border-slate-700 text-center text-xs py-1.5 rounded-lg text-white font-bold">
-                                <span class="text-slate-500 font-bold">-</span>
-                                <input type="number" min="0" max="20" id="m-${m.id}-s2" value="${m.score2 !== null ? m.score2 : ''}" placeholder="G2" class="w-12 bg-slate-900 border border-slate-700 text-center text-xs py-1.5 rounded-lg text-white font-bold">
-                                <button onclick="saveMatchScore(${m.id})" class="px-2.5 py-1.5 bg-tennis-darkgreen text-tennis-yellow hover:bg-tennis-green hover:text-slate-950 text-xs font-bold rounded-lg transition">
-                                    <i class="fa-solid fa-check"></i>
-                                </button>
-                            </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80 space-y-2">
+                            ${scoreGridHTML(`m-${m.id}`, m, p1Name, p2Name)}
+                            <button onclick="saveMatchScore(${m.id})" class="w-full py-1.5 bg-tennis-darkgreen text-tennis-yellow hover:bg-tennis-green hover:text-slate-950 text-xs font-bold rounded-lg transition">
+                                <i class="fa-solid fa-check"></i> Salva risultato
+                            </button>
                         </div>
                     `;
                 });
@@ -824,21 +865,24 @@
 
         function filterCalendar() { renderCalendar(); }
 
-        function saveMatchScore(matchId) {
-            const m = appData.matches.find(x => x.id === matchId);
-            if (!m) return;
-            const s1Val = document.getElementById(`m-${matchId}-s1`).value;
-            const s2Val = document.getElementById(`m-${matchId}-s2`).value;
+        async function saveMatchScore(matchId) {
+            const current = appData.matches.find(x => x.id === matchId);
+            if (!current) return;
+            const res = readScore(`m-${matchId}`);
+            if (res.error) { showToast(res.error, 'warning'); return; }
+            if (res.empty && hasResult(current) && !confirm("Vuoi cancellare il risultato di questa partita?")) return;
+            const season = appData.currentSeason;
 
-            if (s1Val === '' || s2Val === '') {
-                m.score1 = null; m.score2 = null; m.played = false;
-            } else {
-                m.score1 = parseInt(s1Val); m.score2 = parseInt(s2Val); m.played = true;
-            }
-            saveToLocalStorage();
-            saveToGitHub(appData);
-            renderStandings();
-            showToast("Risultato salvato e sincronizzato!");
+            await saveAndRender(state => {
+                const m = state.matches.find(x => x.id === matchId);
+                if (!m || state.currentSeason !== season) return;
+                delete m.sets; delete m.tiebreak;
+                if (res.empty) {
+                    m.score1 = null; m.score2 = null; m.played = false;
+                } else {
+                    Object.assign(m, res, { played: true });
+                }
+            }, "Risultato salvato e sincronizzato!");
         }
 
         function switchTournament(key) {
@@ -852,38 +896,47 @@
             renderTournamentTab();
         }
 
-        function seedTournament() {
-            const standings = getStandings();
-            const t = appData.tournaments[currentActiveTournKey];
-            t.q1 = { p1: standings[2].id, p2: standings[5].id, score1: null, score2: null, winner: null };
-            t.q2 = { p1: standings[3].id, p2: standings[4].id, score1: null, score2: null, winner: null };
-            t.sf1 = { p1: standings[0].id, p2: null, score1: null, score2: null, winner: null };
-            t.sf2 = { p1: standings[1].id, p2: null, score1: null, score2: null, winner: null };
-            t.f = { p1: null, p2: null, score1: null, score2: null, winner: null };
-            t.winner = null;
-            saveToLocalStorage();
-            saveToGitHub(appData);
-            renderTournamentTab();
-            showToast("Teste di serie aggiornate!");
+        function buildSeeding() {
+            const st = getStandings();
+            const slot = (p1, p2) => ({ p1, p2, score1: null, score2: null, winner: null });
+            return {
+                q1: slot(st[2].id, st[5].id),
+                q2: slot(st[3].id, st[4].id),
+                sf1: slot(st[0].id, null),
+                sf2: slot(st[1].id, null),
+                f: slot(null, null),
+                winner: null
+            };
+        }
+
+        function removeFromAlbo(state, tournKey) {
+            state.alboDoro = state.alboDoro.filter(a => !(a.type === 'tourn' && a.tournKey === tournKey && a.season === state.currentSeason));
+        }
+
+        async function seedTournament() {
+            const key = currentActiveTournKey;
+            const t = appData.tournaments[key];
+            const started = ['q1', 'q2', 'sf1', 'sf2', 'f'].some(c => hasResult(t[c]));
+            if (started && !confirm("Il torneo ha già dei risultati: rifare le teste di serie li cancella. Continuare?")) return;
+
+            await saveAndRender(state => {
+                appData = state; // seeding calcolato sulla classifica più aggiornata
+                state.tournaments[key] = buildSeeding();
+                removeFromAlbo(state, key);
+            }, "Teste di serie aggiornate!");
         }
 
         function renderTournamentTab() {
-            const t = appData.tournaments[currentActiveTournKey];
+            const key = currentActiveTournKey;
+            let t = appData.tournaments[key];
             if (!t) return;
+            // Tabellone non ancora sorteggiato: anteprima dalla classifica, senza salvare nulla
+            if (!t.q1 || !t.q1.p1) t = buildSeeding();
+
             const playersMap = {};
             appData.players.forEach(p => playersMap[p.id] = p.name);
 
-            if (!t.q1 || !t.q1.p1) { seedTournament(); return; }
-
-            renderMatchBox('q1', t.q1, playersMap);
-            renderMatchBox('q2', t.q2, playersMap);
-            if (t.q1 && t.q1.winner) t.sf1.p2 = t.q1.winner;
-            if (t.q2 && t.q2.winner) t.sf2.p2 = t.q2.winner;
-            renderMatchBox('sf1', t.sf1, playersMap);
-            renderMatchBox('sf2', t.sf2, playersMap);
-            if (t.sf1 && t.sf1.winner) t.f.p1 = t.sf1.winner;
-            if (t.sf2 && t.sf2.winner) t.f.p2 = t.sf2.winner;
-            renderMatchBox('f', t.f, playersMap);
+            ['q1', 'q2', 'sf1', 'sf2', 'f'].forEach(code => renderMatchBox(code, t[code], playersMap));
 
             const winnerDisplayBox = document.getElementById('winnerDisplayBox');
             if (t.winner) {
@@ -895,39 +948,67 @@
         }
 
         function renderMatchBox(code, matchData, playersMap) {
-            const p1El = document.getElementById(`${code}-p1`);
-            const p2El = document.getElementById(`${code}-p2`);
-            const s1Inp = document.getElementById(`${code}-score1`);
-            const s2Inp = document.getElementById(`${code}-score2`);
-
-            p1El.innerHTML = `<span class="${matchData.winner === matchData.p1 && matchData.p1 ? 'font-bold text-tennis-yellow' : 'text-slate-300'}">${matchData.p1 ? playersMap[matchData.p1] : 'In attesa...'}</span>`;
-            p2El.innerHTML = `<span class="${matchData.winner === matchData.p2 && matchData.p2 ? 'font-bold text-tennis-yellow' : 'text-slate-300'}">${matchData.p2 ? playersMap[matchData.p2] : 'In attesa...'}</span>`;
-            s1Inp.value = matchData.score1 !== null && matchData.score1 !== undefined ? matchData.score1 : '';
-            s2Inp.value = matchData.score2 !== null && matchData.score2 !== undefined ? matchData.score2 : '';
+            const name = id => id ? playersMap[id] : 'In attesa...';
+            document.getElementById(`${code}-body`).innerHTML =
+                scoreGridHTML(code, matchData, name(matchData.p1), name(matchData.p2));
         }
 
-        function saveBracketMatch(code) {
-            const t = appData.tournaments[currentActiveTournKey];
-            const matchData = t[code];
-            if (!matchData.p1 || !matchData.p2) return;
-            const s1Val = document.getElementById(`${code}-score1`).value;
-            const s2Val = document.getElementById(`${code}-score2`).value;
-            if (s1Val === '' || s2Val === '') return;
+        // Passa i vincitori al turno successivo; se cambia un giocatore, il vecchio risultato decade
+        function propagateBracket(t) {
+            const feed = (from, to, slot) => {
+                const next = t[from].winner || null;
+                if (t[to][slot] !== next) {
+                    t[to][slot] = next;
+                    t[to].score1 = null; t[to].score2 = null; t[to].winner = null;
+                    delete t[to].sets; delete t[to].tiebreak;
+                }
+            };
+            feed('q1', 'sf1', 'p2');
+            feed('q2', 'sf2', 'p2');
+            feed('sf1', 'f', 'p1');
+            feed('sf2', 'f', 'p2');
+            t.winner = t.f.winner || null;
+        }
 
-            const s1 = parseInt(s1Val);
-            const s2 = parseInt(s2Val);
-            matchData.score1 = s1; matchData.score2 = s2;
-            matchData.winner = s1 > s2 ? matchData.p1 : matchData.p2;
+        async function saveBracketMatch(code) {
+            const key = currentActiveTournKey;
+            let shown = appData.tournaments[key];
+            if (!shown.q1 || !shown.q1.p1) shown = buildSeeding();
+            const { p1, p2 } = shown[code];
+            if (!p1 || !p2) return;
 
-            if (code === 'f') {
-                t.winner = matchData.winner;
-                recordTournamentInAlbo(currentActiveTournKey, t.winner);
-            }
-            saveToLocalStorage();
-            saveToGitHub(appData);
-            renderTournamentTab();
-            renderAlboDoro();
-            showToast("Partita salvata!");
+            const res = readScore(code);
+            if (res.error) { showToast(res.error, 'warning'); return; }
+            if (res.empty && !hasResult(shown[code])) return;
+            if (res.empty && !confirm("Vuoi cancellare il risultato di questa partita?")) return;
+            const season = appData.currentSeason;
+            let stale = false;
+
+            const ok = await saveAndRender(state => {
+                if (state.currentSeason !== season) { stale = true; return; }
+                appData = state;
+                if (!state.tournaments[key].q1 || !state.tournaments[key].q1.p1) state.tournaments[key] = buildSeeding();
+                const t = state.tournaments[key];
+                const m = t[code];
+                // il tabellone è cambiato da quando è stata aperta la pagina
+                if (m.p1 !== p1 || m.p2 !== p2) { stale = true; return; }
+
+                delete m.sets; delete m.tiebreak;
+                if (res.empty) {
+                    m.score1 = null; m.score2 = null; m.winner = null;
+                } else {
+                    Object.assign(m, res);
+                    m.winner = matchWinner(m) === 1 ? m.p1 : m.p2;
+                }
+                const oldWinner = t.winner;
+                propagateBracket(t);
+                if (t.winner !== oldWinner || code === 'f') {
+                    if (t.winner) recordTournamentInAlbo(key, t.winner);
+                    else removeFromAlbo(state, key);
+                }
+            }, "Partita salvata!");
+
+            if (ok && stale) showToast("Il tabellone era cambiato: controlla e reinserisci il risultato.", 'warning');
         }
 
         function recordTournamentInAlbo(tournKey, winnerId) {
@@ -940,7 +1021,6 @@
             };
             if (existingIdx >= 0) appData.alboDoro[existingIdx] = recordObj;
             else appData.alboDoro.push(recordObj);
-            saveToLocalStorage();
         }
 
         function renderAlboDoro() {
@@ -1025,36 +1105,44 @@
             });
         }
 
+        const pendingPhotos = {};
+
         function handlePhotoUpload(event, playerId) {
             const file = event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
             reader.onload = function(e) {
-                const base64Img = e.target.result;
-                const player = appData.players.find(p => p.id === playerId);
-                if (player) {
-                    player.photo = base64Img;
+                const img = new Image();
+                img.onload = function() {
+                    // ridimensiona: foto pesanti gonfiano il file dati condiviso
+                    const scale = Math.min(1, 400 / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    pendingPhotos[playerId] = canvas.toDataURL('image/jpeg', 0.85);
                     const imgPreview = document.getElementById(`img-preview-${playerId}`);
-                    if (imgPreview) imgPreview.src = base64Img;
-                }
+                    if (imgPreview) imgPreview.src = pendingPhotos[playerId];
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function savePlayerProfile(playerId) {
-            const player = appData.players.find(p => p.id === playerId);
-            if (!player) return;
+        async function savePlayerProfile(playerId) {
+            const style = document.getElementById(`profile-style-${playerId}`).value.trim();
+            const bio = document.getElementById(`profile-bio-${playerId}`).value.trim();
+            const photo = pendingPhotos[playerId];
+            const name = appData.players.find(p => p.id === playerId)?.name;
 
-            const styleInp = document.getElementById(`profile-style-${playerId}`);
-            const bioInp = document.getElementById(`profile-bio-${playerId}`);
-
-            if (styleInp) player.style = styleInp.value.trim();
-            if (bioInp) player.bio = bioInp.value.trim();
-
-            saveToLocalStorage();
-            saveToGitHub(appData);
-            showToast(`Scheda di ${player.name} aggiornata!`);
+            const ok = await saveAndRender(state => {
+                const player = state.players.find(p => p.id === playerId);
+                if (!player) return;
+                player.style = style; player.bio = bio;
+                if (photo) player.photo = photo;
+            }, `Scheda di ${name} aggiornata!`);
+            if (ok) delete pendingPhotos[playerId];
         }
 
         function renderPlayerInputs() {
@@ -1067,14 +1155,14 @@
 
         function updatePlayerNames(e) {
             e.preventDefault();
+            const names = {};
             appData.players.forEach(p => {
                 const inp = document.getElementById(`player-input-${p.id}`);
-                if (inp && inp.value.trim() !== '') p.name = inp.value.trim();
+                if (inp && inp.value.trim() !== '') names[p.id] = inp.value.trim();
             });
-            saveToLocalStorage();
-            saveToGitHub(appData);
-            renderAll();
-            showToast("Nomi aggiornati!");
+            saveAndRender(state => {
+                state.players.forEach(p => { if (names[p.id]) p.name = names[p.id]; });
+            }, "Nomi aggiornati!");
         }
 
         function exportData() {
@@ -1087,69 +1175,55 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 try {
-                    appData = JSON.parse(e.target.result);
-                    ensurePlayerProperties();
-                    saveToLocalStorage();
-                    saveToGitHub(appData);
-                    renderAll();
-                    showToast("Importati con successo!");
+                    const imported = JSON.parse(e.target.result);
+                    if (!imported.players || !imported.matches) throw new Error('formato');
+                    saveAndRender(() => imported, "Importati con successo!");
                 } catch(err) { showToast("File non valido", "warning"); }
             };
             if (event.target.files[0]) reader.readAsText(event.target.files[0]);
         }
 
+        function emptyTournaments() {
+            const empty = () => ({ q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null });
+            return { pisarei: empty(), salame: empty(), mariola: empty(), pancetta: empty() };
+        }
+
         async function resetCurrentSeasonData() {
-            if (confirm("Vuoi davvero resettare la stagione in corso? Verranno rigenerate le partite e azzerati i risultati della stagione attuale.")) {
-                appData.matches = [];
-                appData.tournaments = {
-                    pisarei: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null },
-                    salame: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null },
-                    mariola: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null },
-                    pancetta: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null }
-                };
-                appData.alboDoro = appData.alboDoro.filter(item => item.season !== appData.currentSeason);
-                
+            if (!confirm("Vuoi davvero resettare la stagione in corso? Verranno rigenerate le partite e azzerati i risultati della stagione attuale.")) return;
+            await saveAndRender(state => {
+                appData = state;
+                state.tournaments = emptyTournaments();
+                state.alboDoro = state.alboDoro.filter(item => item.season !== state.currentSeason);
                 generateLeagueCalendar();
-                saveToLocalStorage();
-                await saveToGitHub(appData);
-                renderAll();
-                showToast("Stagione resettata con successo!");
-            }
+            }, "Stagione resettata con successo!");
         }
 
         async function resetAllData() {
-            if (confirm("ATTENZIONE: Vuoi davvero azzerare TUTTO (tutte le stagioni, classifiche, tornei e albo d'oro)?")) {
-                localStorage.removeItem('tennis_league_6_data');
-                
-                const cleanState = {
+            if (!confirm("ATTENZIONE: Vuoi davvero azzerare TUTTO (tutte le stagioni, classifiche, tornei e albo d'oro)?")) return;
+            await saveAndRender(() => {
+                appData = {
                     currentSeason: 1,
                     players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
                     matches: [],
-                    tournaments: {
-                        pisarei: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null },
-                        salame: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null },
-                        mariola: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null },
-                        pancetta: { q1:{}, q2:{}, sf1:{}, sf2:{}, f:{}, winner: null }
-                    },
+                    tournaments: emptyTournaments(),
                     alboDoro: [],
                     historySeasons: []
                 };
-
-                appData = cleanState;
                 generateLeagueCalendar();
-                saveToLocalStorage();
-                await saveToGitHub(appData);
-                location.reload();
-            }
+                return appData;
+            }, "Dati azzerati.");
         }
 
         function checkAndFinalizeSeason() { finalizeAndStartNewSeason(); }
-        function finalizeAndStartNewSeason() {
-            appData.currentSeason++;
-            generateLeagueCalendar();
-            saveToLocalStorage();
-            saveToGitHub(appData);
-            renderAll();
+        async function finalizeAndStartNewSeason() {
+            if (!confirm("Concludere la stagione? I risultati del campionato in corso verranno azzerati per tutti.")) return;
+            const season = appData.currentSeason;
+            await saveAndRender(state => {
+                if (state.currentSeason !== season) return; // già conclusa da un altro
+                appData = state;
+                state.currentSeason++;
+                generateLeagueCalendar();
+            }, "Nuova stagione avviata!");
         }
     </script>
 </body>

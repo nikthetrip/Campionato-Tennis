@@ -1,4 +1,3 @@
-import base64
 import json
 import urllib.request
 import streamlit as st
@@ -18,14 +17,17 @@ latest_state = None
 if GITHUB_TOKEN and GITHUB_REPO:
   url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{GITHUB_FILE_PATH}"
   req = urllib.request.Request(
-      url, headers={"Authorization": f"Bearer {GITHUB_TOKEN}"}
+      url,
+      headers={
+          "Authorization": f"Bearer {GITHUB_TOKEN}",
+          # contenuto "raw": funziona anche se il file dati supera 1 MB
+          "Accept": "application/vnd.github.raw+json",
+      },
   )
   try:
     with urllib.request.urlopen(req) as response:
       if response.status == 200:
-        data = json.loads(response.read().decode("utf-8"))
-        content_str = base64.b64decode(data["content"]).decode("utf-8")
-        latest_state = json.loads(content_str)
+        latest_state = json.loads(response.read().decode("utf-8"))
   except Exception as e:
     print(f"Errore lettura dati da GitHub: {e}")
 
